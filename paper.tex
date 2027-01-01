@@ -1,0 +1,411 @@
+% Best constants for products of normalized remainders of the exponential function. Dylan Ireland, January 2027.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Best constants for products of normalized remainders of the exponential function}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.5in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Products of normalized remainders]{Best constants for products of normalized remainders of the exponential function}
+\author{Dylan Ireland}
+\date{January 2027}
+\subjclass[2020]{26A48, 26D15, 33B10, 33C15, 44A10}
+\keywords{absolutely monotonic function, normalized remainder, exponential function, Kummer function, majorization, best constant}
+
+\begin{document}
+
+\begin{abstract}
+For nonnegative integers $m$ and $n$ let $S_{m,n}(u)$ be the sum of $u^j/(j!\binom{j+m+n}{n})$ over $j\ge0$. For
+$n\ge1$ this is the derivative of order $m$ of the normalized Taylor remainder of $e^u$ of order $n-1$. He and Qi asked
+which differences of products of two such functions are absolutely monotonic on the whole real line, that is, have only
+nonnegative derivatives there. We answer their Problem 3. Two families of differences always have this property. In the
+other two families a constant is to be chosen, and we find the best one. For $s_1>t_1\ge t_2>s_2\ge0$ with
+$s_1+s_2=t_1+t_2$ the function $S_{m,t_1}S_{m,t_2}-A\,S_{m,s_1}S_{m,s_2}$ is absolutely monotonic on the real line if
+and only if $A\le t_1!\,t_2!/(s_1!\,s_2!)$, and $S_{m,s_1}S_{m,s_2}-B\,S_{m,t_1}S_{m,t_2}$ is so if and only if
+$B\le s_1s_2/(t_1t_2)$. In particular no positive $B$ is possible if $s_2=0$. Both constants do not depend on $m$, and
+they are already necessary for the sign of the function itself. This also proves three guesses of Qi and of He and Qi.
+Parts of these statements were known in the language of Kummer's confluent hypergeometric function, mostly on the
+positive half-line; we say which ones.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The functions}
+Let $\NN=\{0,1,2,\dots\}$. If we cut the exponential series after the term of order $n$ and divide the rest by its first
+term, we get the \emph{normalized remainder}
+\[
+T_n(u)=\frac{(n+1)!}{u^{n+1}}\Bigl(e^u-\sum_{i=0}^n\frac{u^i}{i!}\Bigr)=\sum_{j=0}^\infty\frac{(n+1)!}{(j+n+1)!}\,u^j ,
+\qquad T_n(0)=1 .
+\]
+For example $T_0(u)=(e^u-1)/u$. He and Qi \cite{HQ} put these functions and their derivatives in one family,
+\begin{equation}\label{eq:S}
+S_{m,n}(u)=\sum_{j=0}^\infty\frac1{\binom{j+m+n}{n}}\,\frac{u^j}{j!}\qquad(m,n\in\NN,\ u\in\RR).
+\end{equation}
+Then $S_{m,0}(u)=e^u$ and $S_{m,n+1}$ is the derivative of $T_n$ of order $m$ \cite[Theorem 5]{HQ}.
+
+A function $F$ is \emph{absolutely monotonic} on an interval if $F^{(k)}\ge0$ there for all $k\in\NN$. On $[0,\infty)$ a
+power series that converges everywhere has this property if and only if its coefficients are nonnegative. On the whole
+line the property is much stronger: $u^2$ is absolutely monotonic on $[0,\infty)$ but not on $\RR$. By a theorem of
+Bernstein \cite[Chapter IV]{W} absolute monotonicity on $\RR$ means that $F(u)=\int_{[0,\infty)}e^{ux}\,d\mu(x)$ with a
+nonnegative measure $\mu$. We use only the easy direction of this theorem.
+
+\subsection{The question}
+For pairs in $\NN^2$ we write $s\succ t$ if $s$ \emph{strictly majorizes} $t$: the two sums are equal and the larger
+entry of $s$ is larger than both entries of $t$. Products do not change when the two indices are exchanged, so we always
+take
+\begin{equation}\label{eq:order}
+s_1>t_1\ge t_2>s_2\ge0,\qquad s_1+s_2=t_1+t_2 .
+\end{equation}
+Consider, for $m,n\in\NN$, integers $k,\ell\ge1$ and real constants $A$ and $B$,
+\begin{align*}
+G_{m,n;k,\ell}&=S_{m,n+\ell}\,S_{m+k,n}-S_{m,n}\,S_{m+k,n+\ell}, &
+H_{n;s,t}&=S_{s_1,n+1}\,S_{s_2,n+1}-S_{t_1,n+1}\,S_{t_2,n+1},\\
+J_{m;s,t}&=S_{m,t_1}\,S_{m,t_2}-A\,S_{m,s_1}\,S_{m,s_2}, &
+K_{m;s,t}&=S_{m,s_1}\,S_{m,s_2}-B\,S_{m,t_1}\,S_{m,t_2}.
+\end{align*}
+Problem 3 of He and Qi \cite[Section 5]{HQ} says that $G_{m,n;k,\ell}$ and $H_{n;s,t}$ are absolutely monotonic on
+$\RR$, and asks for the best constants $0<A<1$ and $0<B<1$, depending on $m$, $s$ and $t$, for which $J_{m;s,t}$ and
+$K_{m;s,t}$ are absolutely monotonic on $\RR$. It is repeated as the Eighth Problem in Section 12.7.2.8 of the survey
+\cite{QS}. Smallest cases are
+\begin{align*}
+G_n&=S_{0,n+1}S_{1,n}-S_{1,n+1}S_{0,n}, & H_n&=S_{2,n+1}S_{0,n+1}-S_{1,n+1}^2,\\
+J_n&=S_{1,n+1}^2-\tfrac{n+1}{n+2}\,S_{1,n+2}S_{1,n}, & K_n&=\tfrac{n+1}{n+2}\,S_{1,n+2}S_{1,n}-\tfrac n{n+1}\,S_{1,n+1}^2 .
+\end{align*}
+That $G_n$ and $H_n$ are absolutely monotonic on $\RR$ was guessed by Qi \cite[Remark 7]{Q}, see also Zhang and Qi
+\cite[Remark 3]{ZQ}; for $J_n$ it was guessed in \cite{HQ}. The three guesses are the Fifth Conjecture in Section
+12.7.1.5 of \cite{QS}. Theorem 7 of \cite{HQ} states that $G_n$, $H_n$, $J_n$ for $n\ge0$ and $K_n$ for $n\ge1$ are
+positive.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:GH}
+For all $m,n\in\NN$ and all integers $k,\ell\ge1$ the function $G_{m,n;k,\ell}$ is absolutely monotonic on $\RR$. For all
+$n\in\NN$ and all $s\succ t$ in $\NN^2$ the function $H_{n;s,t}$ is absolutely monotonic on $\RR$.
+\end{theorem}
+
+\begin{theorem}\label{thm:JK}
+Let $m\in\NN$, let $s$ and $t$ be as in \eqref{eq:order}, and put
+\[
+A^*=\frac{t_1!\,t_2!}{s_1!\,s_2!},\qquad B^*=\frac{s_1s_2}{t_1t_2}.
+\]
+\begin{enumerate}
+\item[(a)] The following are equivalent: $J_{m;s,t}$ is absolutely monotonic on $\RR$; $J_{m;s,t}(u)\ge0$ for all
+$u>0$; $A\le A^*$.
+\item[(b)] The following are equivalent: $K_{m;s,t}$ is absolutely monotonic on $\RR$; $K_{m;s,t}(u)\ge0$ for all
+$u<0$; $B\le B^*$.
+\end{enumerate}
+We have $0<A^*<1$ and $0\le B^*<1$, and $B^*=0$ if and only if $s_2=0$.
+\end{theorem}
+
+So the best constants are $A^*$ and $B^*$, and they do not depend on $m$. The problem expects a constant
+$0<B<1$ for every pair. If $s_2=0$, there is none: then $K_{m;s,t}$ is negative far to the left for every $B>0$.
+
+\begin{corollary}\label{cor}
+\begin{enumerate}
+\item[(a)] $G_n$, $H_n$, $J_n$ and $K_n$ are absolutely monotonic on $\RR$ for all $n\in\NN$.
+\item[(b)] For $s_2\ge1$ and all $u\in\RR$
+\[
+\frac{t_1!\,t_2!}{s_1!\,s_2!}\;S_{m,s_1}(u)S_{m,s_2}(u)\;\le\;S_{m,t_1}(u)S_{m,t_2}(u)\;\le\;
+\frac{t_1t_2}{s_1s_2}\;S_{m,s_1}(u)S_{m,s_2}(u),
+\]
+and neither constant can be improved. The left inequality also holds for $s_2=0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For $s=(n+2,n)$ and $t=(n+1,n+1)$ we have $A^*=\frac{n+1}{n+2}$ and $B^*=\frac{n(n+2)}{(n+1)^2}$. So $J_n$ is
+$J_{1;s,t}$ with $A=A^*$, and $K_n$ is $\frac{n+1}{n+2}K_{1;s,t}$ with $B=B^*$. Moreover $G_n=G_{0,n;1,1}$ and
+$H_n=H_{n;(2,0),(1,1)}$. This gives (a), and (b) is a part of Theorem \ref{thm:JK}.
+\end{proof}
+
+For $m=1$, $s=(n+2,n)$ and $t=(n+1,n+1)$ the inequalities in (b) are those of \cite[Theorem 7]{HQ}. So the constants there
+are best possible.
+
+\subsection{An example}
+Take $m=0$, $s=(2,0)$ and $t=(1,1)$. Here $S_{0,1}=(e^u-1)/u$, $S_{0,2}=2(e^u-1-u)/u^2$, $S_{0,0}=e^u$ and
+$A^*=\frac12$. With this constant
+\[
+J=\frac{(e^u-1)^2-e^u(e^u-1-u)}{u^2}=\frac{1-e^u+u\,e^u}{u^2}=\int_0^1x\,e^{ux}\,dx ,
+\]
+and the integral shows at once that all derivatives are positive on $\RR$. The proof below finds such an integral in all
+cases.
+
+\subsection{What was known}\label{sec:known}
+Comparison of coefficients in \eqref{eq:S} gives
+\begin{equation}\label{eq:kummer}
+S_{m,n}(u)=\frac{m!\,n!}{(m+n)!}\;{}_1F_1(m+1;m+n+1;u),
+\end{equation}
+where ${}_1F_1$ is Kummer's confluent hypergeometric function. The papers \cite{HQ} and \cite{QS} do not mention
+this, but for Kummer's function several parts of the theorems are known. The numbers of theorems and remarks in \cite{BI},
+\cite{KK1} and \cite{KK2} are those of the arXiv versions.
+\begin{itemize}
+\item \emph{$H_{n;s,t}$ on the positive half-line.} Theorem 3 of Kalmykov and Karp \cite{KK2} treats the series with the
+terms $g_j\,\Gamma(a+j+\mu)\,x^j/(\Gamma(c+j+\mu)\,j!)$, $c\ge a>0$, $g_j\ge0$. For $g_j=1$, $a=s_2+1$ and $c=s_2+n+2$ it
+says that the Maclaurin coefficients of $H_{n;s,t}$ are nonnegative.
+\item \emph{$J_{m;s,t}$ with $A\le A^*$ on the positive half-line.} Theorem 2 of Kalmykov and Karp \cite{KK1} treats the
+series with the terms $g_jx^j/\Gamma(\mu+j)$ for log-concave $g_j$. Since $S_{m,n}/n!$ is such a series with $\mu=m+n+1$
+and $g_j=(j+m)!/j!$, it gives nonnegative Maclaurin coefficients of $J_{m;s,t}$ for $A=A^*$.
+\item \emph{$K_{m;s,t}$ and $H_{n;s,t}$ for neighbours.} For $s=(r+1,r-1)$ and $t=(r,r)$, $r\ge2$, the function
+$K_{m;s,t}$ with $B=B^*$ is, up to a positive factor, a determinant of order two of a kind studied by Ismail and Laforgia
+\cite{IL}. Baricz and Ismail \cite[Remark 9]{BI} quote their Theorem 2.7, by which it is absolutely monotonic on
+$(0,\infty)$, and give a new proof by an explicit integral. A second determinant there is, up to a factor, $H_{n;s,t}$ for
+$s=(r+1,r-1)$ and $t=(r,r)$, $r\ge1$. Both integrals have the form $\int e^{ux}\,d\mu(x)$ with a nonnegative measure on a
+bounded interval. They stay valid for all real $u$, and so they give absolute monotonicity on $\RR$, although only
+$(0,\infty)$ is mentioned. In substance this contains the statements on $H_n$ and $K_n$ in Corollary \ref{cor}(a).
+\end{itemize}
+Related results on shifts of one parameter are in Karp and Sitnik \cite{KS}. We did not find in the literature: the
+statement on $G$; absolute monotonicity on all of $\RR$ of $J$, and of $H$ and $K$ for general $s$ and $t$; and the
+necessity of $A\le A^*$ and $B\le B^*$. The proofs for $G$, $H$ and $K$ are short symmetrizations, in the same spirit as
+the integrals in \cite{BI}. For $J$ this is not enough, and Lemma \ref{lem:step} is the main step of the paper.
+
+\section{Tools}
+
+The beta integral gives $1/\binom{j+m+n}{n}=n\int_0^1y^{n-1}(1-y)^{j+m}\,dy$ for $n\ge1$. We multiply by $u^j/j!$ and sum
+over $j$:
+\begin{equation}\label{eq:int}
+S_{m,n}(u)=n\int_0^1y^{n-1}(1-y)^m\,e^{u(1-y)}\,dy\qquad(n\ge1).
+\end{equation}
+This is Theorem 5 of \cite{HQ}.
+
+\begin{lemma}\label{lem:sym}
+Let $g$ be bounded and measurable on $[0,1]^2$ with $g(x,y)+g(y,x)\ge0$ for all $x,y$. Then
+$F(u)=\int_0^1\!\int_0^1g(x,y)\,e^{u(2-x-y)}\,dx\,dy$ is absolutely monotonic on $\RR$.
+\end{lemma}
+
+\begin{proof}
+We may differentiate under the integral, and we may exchange the names of $x$ and $y$. So $F^{(k)}(u)$ is the integral of
+$\frac12\bigl(g(x,y)+g(y,x)\bigr)(2-x-y)^k\,e^{u(2-x-y)}\ge0$.
+\end{proof}
+
+\begin{lemma}\label{lem:muir}
+Let $s$ and $t$ be as in \eqref{eq:order}, $c=t_2-s_2$ and $d=t_1-s_2$. For $p,q\ge0$
+\[
+p^{s_1}q^{s_2}+p^{s_2}q^{s_1}-p^{t_1}q^{t_2}-p^{t_2}q^{t_1}=(pq)^{s_2}\,(p^c-q^c)(p^d-q^d)\ge0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Expand the right side and use $s_1=s_2+c+d$. Since $c,d\ge1$, both differences have the sign of $p-q$.
+\end{proof}
+
+This is Muirhead's inequality for two variables.
+
+\begin{lemma}\label{lem:lim}
+Let $m,n\in\NN$. Then
+\[
+\lim_{u\to\infty}u^n e^{-u}S_{m,n}(u)=n!\qquad\text{and}\qquad \lim_{v\to\infty}v^{m+1}S_{m,n}(-v)=n\,m!\,.
+\]
+\end{lemma}
+
+\begin{proof}
+For $n=0$ we have $S_{m,0}(u)=e^u$, and the limits are $1$ and $0$. Let $n\ge1$. In \eqref{eq:int} we substitute $y=z/u$ for
+the first limit, and $y=1-z/v$ for the second one:
+\[
+u^ne^{-u}S_{m,n}(u)=n\int_0^uz^{n-1}\Bigl(1-\frac zu\Bigr)^me^{-z}\,dz,\qquad
+v^{m+1}S_{m,n}(-v)=n\int_0^v\Bigl(1-\frac zv\Bigr)^{n-1}z^me^{-z}\,dz .
+\]
+By dominated convergence the right sides tend to $n\,(n-1)!$ and $n\,m!$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:GH}}
+
+\emph{The function $G$.} Let $n\ge1$. We use \eqref{eq:int} with the variable $x$ for the factors with first index $m$ and
+with $y$ for the factors with first index $m+k$. Then $G_{m,n;k,\ell}$ has the form of Lemma \ref{lem:sym} with
+\[
+g(x,y)=n(n+\ell)\,(xy)^{n-1}\bigl((1-x)(1-y)\bigr)^m\,(1-y)^k\,(x^\ell-y^\ell),
+\]
+and
+\[
+g(x,y)+g(y,x)=n(n+\ell)\,(xy)^{n-1}\bigl((1-x)(1-y)\bigr)^m\,(x^\ell-y^\ell)\bigl((1-y)^k-(1-x)^k\bigr)\ge0,
+\]
+because both differences have the sign of $x-y$. For $n=0$ we have
+\[
+G_{m,0;k,\ell}(u)=e^u\bigl(S_{m,\ell}(u)-S_{m+k,\ell}(u)\bigr)
+=\ell\int_0^1y^{\ell-1}(1-y)^m\bigl(1-(1-y)^k\bigr)\,e^{u(2-y)}\,dy ,
+\]
+and every derivative of this integral is nonnegative.
+
+\emph{The function $H$.} By \eqref{eq:int}, $H_{n;s,t}$ has the form of Lemma \ref{lem:sym} with
+\[
+g(x,y)=(n+1)^2(xy)^n\bigl(p^{s_1}q^{s_2}-p^{t_1}q^{t_2}\bigr),\qquad p=1-x,\quad q=1-y,
+\]
+and $g(x,y)+g(y,x)\ge0$ by Lemma \ref{lem:muir}. \qed
+
+\section{Proof of Theorem \ref{thm:JK}}
+
+\subsection{The constants}
+From \eqref{eq:order} we get $t_1t_2-s_1s_2=(t_1-s_2)(t_2-s_2)>0$, since $s_1=t_1+t_2-s_2$. So $0\le B^*<1$, and $B^*=0$ only for
+$s_2=0$. With $i=s_1-t_1=t_2-s_2\ge1$, $A^*$ is the product of the $i$ numbers $(s_2+j)/(t_1+j)$, $1\le j\le i$, and each of
+them is less than $1$.
+
+\subsection{Necessity}
+By Lemma \ref{lem:lim}, with $N=s_1+s_2=t_1+t_2$,
+\begin{align*}
+\lim_{u\to\infty}u^Ne^{-2u}J_{m;s,t}(u)&=t_1!\,t_2!-A\,s_1!\,s_2!\,,\\
+\lim_{v\to\infty}v^{2m+2}K_{m;s,t}(-v)&=(m!)^2\,(s_1s_2-B\,t_1t_2).
+\end{align*}
+If $A>A^*$, the first limit is negative, and $J_{m;s,t}(u)<0$ for all large $u$. If $B>B^*$, the second limit is negative, and
+$K_{m;s,t}(-v)<0$ for all large $v$. An absolutely monotonic function is nonnegative. So in both parts of the theorem the
+first condition implies the second one, and the second one implies the third one. It remains to show that the third
+condition implies the first one.
+
+\subsection{Sufficiency in part (b)}
+First let $B=B^*$. If $s_2=0$, then $B^*=0$, and $K_{m;s,t}=S_{m,s_1}S_{m,s_2}$ is absolutely monotonic as a product of two
+absolutely monotonic functions. If $s_2\ge1$, all four indices are positive, and by \eqref{eq:int} the function $K_{m;s,t}$
+has the form of Lemma \ref{lem:sym} with
+\[
+g(x,y)=s_1s_2\,\bigl((1-x)(1-y)\bigr)^m\bigl(x^{s_1-1}y^{s_2-1}-x^{t_1-1}y^{t_2-1}\bigr).
+\]
+Lemma \ref{lem:muir} for the exponents $s_1-1$, $s_2-1$, $t_1-1$, $t_2-1$ shows $g(x,y)+g(y,x)\ge0$. If $B<B^*$, we add the
+absolutely monotonic function $(B^*-B)\,S_{m,t_1}S_{m,t_2}$.
+
+\subsection{Sufficiency in part (a)}
+Here symmetrization does not help, because the factorials do not fit to the integrand. We compare the two products on each
+line $x+y=e$.
+
+For $0<e<2$ and integers $a,b\ge1$ let
+\begin{equation}\label{eq:phi}
+\varphi_{a,b}(e)=\int\frac{x^{a-1}}{(a-1)!}\,\frac{y^{b-1}}{(b-1)!}\,\bigl((1-x)(1-y)\bigr)^m\,dx,\qquad y=e-x,
+\end{equation}
+over all $x$ with $0\le x\le1$ and $0\le e-x\le1$. For $a\ge1$ let
+\[
+\varphi_{a,0}(e)=\frac{e^{a-1}}{(a-1)!}(1-e)^m\ \text{ if }e\le1,\qquad \varphi_{a,0}(e)=0\ \text{ if }e>1 .
+\]
+Then for $a\ge1$ and $b\ge0$
+\begin{equation}\label{eq:dens}
+S_{m,a}(u)\,S_{m,b}(u)=a!\,b!\int_0^2\varphi_{a,b}(e)\,e^{u(2-e)}\,de .
+\end{equation}
+For $b\ge1$ this is the product of two integrals \eqref{eq:int} after the substitution $e=x+y$, and for $b=0$ it is
+\eqref{eq:int} times $e^u$.
+
+\begin{lemma}\label{lem:step}
+Let $a\ge b\ge1$ be integers and $0<e<2$. Then $\varphi_{a,b}(e)\ge\varphi_{a+1,b-1}(e)$.
+\end{lemma}
+
+\begin{proof}
+Put $x=\frac e2+r$, $y=\frac e2-r$ and $h=1-\frac e2$. The conditions $0\le x,y\le1$ mean $|r|\le T$ with $T=\min(\frac e2,h)$.
+Moreover $(1-x)(1-y)=h^2-r^2$. Let
+\[
+w(r)=(h^2-r^2)^m,\qquad P(r)=\frac{x^a}{a!}\,\frac{y^{b-1}}{(b-1)!} .
+\]
+
+\emph{Integration by parts.} Since $\frac{dx}{dr}=1$ and $\frac{dy}{dr}=-1$, for $b\ge2$
+\[
+P'(r)=\frac{x^{a-1}}{(a-1)!}\,\frac{y^{b-1}}{(b-1)!}-\frac{x^a}{a!}\,\frac{y^{b-2}}{(b-2)!} ,
+\]
+and for $b=1$ the second term is missing. Hence $\int_{-T}^Tw\,P'\,dr$ is $\varphi_{a,b}(e)-\varphi_{a+1,b-1}(e)$ for
+$b\ge2$, and it is $\varphi_{a,1}(e)$ for $b=1$. On the other hand
+\begin{equation}\label{eq:parts}
+\int_{-T}^Tw\,P'\,dr=w(T)P(T)-w(-T)P(-T)-\int_{-T}^Tw'\,P\,dr .
+\end{equation}
+
+\emph{The last integral.} For $m=0$ it is zero. For $m\ge1$ we have $-w'(r)=2mr(h^2-r^2)^{m-1}$, which is an odd function of
+$r$. The change from $r$ to $-r$ exchanges $x$ and $y$. So
+\[
+-\int_{-T}^Tw'\,P\,dr=\int_0^T2mr(h^2-r^2)^{m-1}\,\frac{(xy)^{b-1}\bigl(x^{a-b+1}-y^{a-b+1}\bigr)}{a!\,(b-1)!}\,dr\ge0,
+\]
+because $x\ge y\ge0$ for $r\ge0$ and $a-b+1\ge1$.
+
+\emph{The boundary terms for $b\ge2$.} If $e\le1$, then $T=\frac e2$. At $r=T$ we have $y=0$, at $r=-T$ we have $x=0$, and
+$P(T)=P(-T)=0$. If $e>1$, then $T=h$. For $m\ge1$ we have $w(T)=w(-T)=0$. For $m=0$ we have $w=1$, and $(x,y)$ is $(1,e-1)$ at
+$r=T$ and $(e-1,1)$ at $r=-T$, so that
+\[
+P(T)-P(-T)=\frac{(e-1)^{b-1}-(e-1)^a}{a!\,(b-1)!}\ge0,
+\]
+since $0<e-1<1$ and $b-1<a$. So the right side of \eqref{eq:parts} is nonnegative, and this is the claim for $b\ge2$.
+
+\emph{The boundary terms for $b=1$.} Here $P=x^a/a!$. If $e\le1$, then $x=e$, $y=0$ and $w=(1-e)^m$ at $r=T$, and $P(-T)=0$. So
+the boundary terms are $(1-e)^me^a/a!=\varphi_{a+1,0}(e)$, and \eqref{eq:parts} gives
+$\varphi_{a,1}(e)\ge\varphi_{a+1,0}(e)$. If $e>1$, then $\varphi_{a+1,0}(e)=0\le\varphi_{a,1}(e)$.
+\end{proof}
+
+Now let $s$ and $t$ be as in \eqref{eq:order}. We go from $s$ to $t$ through the pairs $(s_1-i,s_2+i)$,
+$0\le i\le s_1-t_1$. Every pair $(a,b)$ after the first one satisfies $a\ge t_1\ge t_2\ge b\ge1$, and the pair before it is
+$(a+1,b-1)$. By Lemma \ref{lem:step} the value of $\varphi$ does not decrease in any step, and so
+\begin{equation}\label{eq:chain}
+\varphi_{t_1,t_2}(e)\ge\varphi_{s_1,s_2}(e)\qquad(0<e<2).
+\end{equation}
+By \eqref{eq:dens} and the definition of $A^*$, for $A=A^*$
+\[
+J_{m;s,t}(u)=t_1!\,t_2!\int_0^2\bigl(\varphi_{t_1,t_2}(e)-\varphi_{s_1,s_2}(e)\bigr)\,e^{u(2-e)}\,de ,
+\]
+and by \eqref{eq:chain} all derivatives are nonnegative on $\RR$. If $A<A^*$, we add the absolutely monotonic function
+$(A^*-A)\,S_{m,s_1}S_{m,s_2}$. \qed
+
+\subsection*{Programs}
+The proofs do not use a computer. Two programs test the statements in small cases. The program \file{verify.py} calculates
+with fractions. It compares the first seven Maclaurin coefficients of both sides of \eqref{eq:dens} for $m\le3$ and
+$0\le b\le a\le5$, $a\ge1$; it checks \eqref{eq:chain}, and the corresponding inequality with $B^*$ between the densities of
+$S_{m,s_1}S_{m,s_2}$ and $S_{m,t_1}S_{m,t_2}$, at $399$ values of $e$ for $m\le4$ and $s_1\le9$; and in a few cases it shows a
+negative Maclaurin coefficient of $J_{m;s,t}$ for $A=1.01A^*$ and a negative value of $K_{m;s,t}$ for $B=1.01B^*$. The
+program \file{second\_check.py} shares no code with it. It uses only the series \eqref{eq:S}, the rule
+$S_{m,n}'=S_{m+1,n}$ and the product rule, with $400$ digits. It tests the signs of the derivatives of order $0$ to $8$ of
+$G$, $H$, $J$ with $A=A^*$ and $K$ with $B=B^*$ at six points between $-80$ and $8$ for small indices, and the signs of $J$ at
+$300$ and of $K$ at $-300$ for constants that are slightly too large.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+
+\bibitem{BI}
+\'A. Baricz and M. E. H. Ismail, \emph{Tur\'an type inequalities for Tricomi confluent hypergeometric functions}, Constr.
+Approx. \textbf{37} (2013), 195-221. \url{https://arxiv.org/abs/1110.4699}
+
+\bibitem{HQ}
+C.-Y. He and F. Qi, \emph{Integral representations for specific Maclaurin series and their applications to normalized
+remainder of exponential function}, Open J. Math. Sci. \textbf{10} (2026), 296-305.
+\url{https://doi.org/10.30538/oms2026.0287}
+
+\bibitem{IL}
+M. E. H. Ismail and A. Laforgia, \emph{Monotonicity properties of determinants of special functions}, Constr. Approx.
+\textbf{26} (2007), 1-9. \url{https://doi.org/10.1007/s00365-005-0627-4}
+
+\bibitem{KK1}
+S. I. Kalmykov and D. B. Karp, \emph{Log-concavity for series in reciprocal gamma functions and applications}, Integral
+Transforms Spec. Funct. \textbf{24} (2013), 859-872. \url{https://arxiv.org/abs/1206.4814}
+
+\bibitem{KK2}
+S. I. Kalmykov and D. B. Karp, \emph{Log-convexity and log-concavity for series in gamma ratios and applications}, J. Math.
+Anal. Appl. \textbf{406} (2013), 400-418. \url{https://arxiv.org/abs/1211.2882}
+
+\bibitem{KS}
+D. Karp and S. M. Sitnik, \emph{Log-convexity and log-concavity of hypergeometric-like functions}, J. Math. Anal. Appl.
+\textbf{364} (2010), 384-394. \url{https://arxiv.org/abs/0902.3073}
+
+\bibitem{Q}
+F. Qi, \emph{Absolute monotonicity of normalized tail of power series expansion of exponential function}, Mathematics
+\textbf{12} (2024), 2859. \url{https://doi.org/10.3390/math12182859}
+
+\bibitem{QS}
+F. Qi, \emph{Theory of normalized remainders in Taylor series expansions}, preprint, version 4, 2026.
+\url{https://arxiv.org/abs/2512.15797}
+
+\bibitem{W}
+D. V. Widder, \emph{The Laplace Transform}, Princeton University Press, Princeton, 1941.
+
+\bibitem{ZQ}
+T. Zhang and F. Qi, \emph{Decreasing ratio between two normalized remainders of Maclaurin series expansion of exponential
+function}, AIMS Math. \textbf{10} (2025), 14739-14756. \url{https://doi.org/10.3934/math.2025663}
+
+\end{thebibliography}
+
+\end{document}

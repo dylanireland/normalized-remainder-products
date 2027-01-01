@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Best constants for products of normalized remainders of the exponential function"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2027-01-01
+repository-code: "https://github.com/dylanireland/normalized-remainder-products"
+license: MIT
+abstract: >-
+  He and Qi asked which differences of products of two normalized Taylor remainders of the exponential function, or of
+  their derivatives, have no negative derivative on the real line, and which constants are best possible in them. This
+  repository has a note that answers the question with explicit best constants. Parts of the answer were known for
+  Kummer's confluent hypergeometric function. Two programs test small cases. Not peer reviewed. The programs are under
+  the MIT License. The note and the text are under the Creative Commons Attribution 4.0 International License (CC BY
+  4.0).
+keywords:
+  - absolutely monotonic function
+  - normalized remainder
+  - exponential function
+  - Kummer function
+  - best constant
