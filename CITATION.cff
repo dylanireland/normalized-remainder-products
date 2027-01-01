@@ -13,7 +13,7 @@ license: MIT
 abstract: >-
   He and Qi asked which differences of products of two normalized Taylor remainders of the exponential function, or of
   their derivatives, have no negative derivative on the real line, and which constants are best possible in them. This
-  repository has a note that answers the question with explicit best constants. Parts of the answer were known for
+  repository has a note with an independent proof of the answer, which Mingde-Zhang666 (isitsolved.com) published first, on 28 December 2026. Parts were known for
   Kummer's confluent hypergeometric function. Two programs test small cases. Not peer reviewed. The programs are under
   the MIT License. The note and the text are under the Creative Commons Attribution 4.0 International License (CC BY
   4.0).

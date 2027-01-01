@@ -8,6 +8,10 @@ question.
 
 The paper is on Hexagon: [hexagon:2701.00406](https://hexagonmath.org/2701.00406).
 
+Correction of January 1, 2027: this answer was not the first one. The user Mingde-Zhang666 of isitsolved.com published the same results on
+December 28, 2026, in [a paper with a formal proof](https://isitsolved.com/journal/683c20694007). The note here was written without knowing it.
+What remains is an independent proof and the comparison with older work.
+
 ## The functions
 
 The exponential function is an infinite sum: e^u = 1 + u + u^2/2 + u^3/6 + ... Cut off the first terms and divide the rest

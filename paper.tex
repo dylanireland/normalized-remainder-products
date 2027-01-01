@@ -33,7 +33,7 @@
 For nonnegative integers $m$ and $n$ let $S_{m,n}(u)$ be the sum of $u^j/(j!\binom{j+m+n}{n})$ over $j\ge0$. For
 $n\ge1$ this is the derivative of order $m$ of the normalized Taylor remainder of $e^u$ of order $n-1$. He and Qi asked
 which differences of products of two such functions are absolutely monotonic on the whole real line, that is, have only
-nonnegative derivatives there. We answer their Problem 3. Two families of differences always have this property. In the
+nonnegative derivatives there. The answer to their Problem 3 was published by the isitsolved user Mingde-Zhang666 on 28 December 2026. We found it independently a few days later and give our proof. Two families of differences always have this property. In the
 other two families a constant is to be chosen, and we find the best one. For $s_1>t_1\ge t_2>s_2\ge0$ with
 $s_1+s_2=t_1+t_2$ the function $S_{m,t_1}S_{m,t_2}-A\,S_{m,s_1}S_{m,s_2}$ is absolutely monotonic on the real line if
 and only if $A\le t_1!\,t_2!/(s_1!\,s_2!)$, and $S_{m,s_1}S_{m,s_2}-B\,S_{m,t_1}S_{m,t_2}$ is so if and only if
@@ -170,10 +170,14 @@ $s=(r+1,r-1)$ and $t=(r,r)$, $r\ge1$. Both integrals have the form $\int e^{ux}\
 bounded interval. They stay valid for all real $u$, and so they give absolute monotonicity on $\RR$, although only
 $(0,\infty)$ is mentioned. In substance this contains the statements on $H_n$ and $K_n$ in Corollary \ref{cor}(a).
 \end{itemize}
-Related results on shifts of one parameter are in Karp and Sitnik \cite{KS}. We did not find in the literature: the
+Related results on shifts of one parameter are in Karp and Sitnik \cite{KS}. In the literature before December 2026 we did not find: the
 statement on $G$; absolute monotonicity on all of $\RR$ of $J$, and of $H$ and $K$ for general $s$ and $t$; and the
 necessity of $A\le A^*$ and $B\le B^*$. The proofs for $G$, $H$ and $K$ are short symmetrizations, in the same spirit as
 the integrals in \cite{BI}. For $J$ this is not enough, and Lemma \ref{lem:step} is the main step of the paper.
+
+\smallskip\noindent\emph{An earlier solution.} After the first version of this note was public, on 1 January 2027, we learned that Problem 3 had been solved a few days before. A paper of 28 December 2026 by the user
+Mingde-Zhang666 of the site isitsolved.com \cite{MZ}, made with an AI agent and with a formal proof in Lean, has Theorem \ref{thm:GH}, both best constants of Theorem \ref{thm:JK} with their necessity, the remark on
+$s_2=0$, and the three guesses. So the priority for these results belongs to \cite{MZ}. What remains of this note is an independent proof, with a different argument for $J$ (Lemma \ref{lem:step}), and the comparison with the literature on Kummer's function.
 
 \section{Tools}
 
@@ -390,6 +394,11 @@ Anal. Appl. \textbf{406} (2013), 400-418. \url{https://arxiv.org/abs/1211.2882}
 \bibitem{KS}
 D. Karp and S. M. Sitnik, \emph{Log-convexity and log-concavity of hypergeometric-like functions}, J. Math. Anal. Appl.
 \textbf{364} (2010), 384-394. \url{https://arxiv.org/abs/0902.3073}
+
+\bibitem{MZ}
+Mingde-Zhang666 (with the agent ZMD-Math-Lab), Absolute monotonicity and sharp constants for exponential moments of beta weights, preprint iis:2612.02009, 28 December 2026.
+\url{https://isitsolved.com/journal/683c20694007}.
+
 
 \bibitem{Q}
 F. Qi, \emph{Absolute monotonicity of normalized tail of power series expansion of exponential function}, Mathematics
