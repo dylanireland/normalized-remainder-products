@@ -6,6 +6,8 @@ C.-Y. He and F. Qi asked when certain combinations of functions have no negative
 and which constants are the best ones in them [1]. The note in this repository, [paper.tex](paper.tex), answers the
 question.
 
+The paper is on Hexagon: [hexagon:2701.00406](https://hexagonmath.org/2701.00406).
+
 ## The functions
 
 The exponential function is an infinite sum: e^u = 1 + u + u^2/2 + u^3/6 + ... Cut off the first terms and divide the rest

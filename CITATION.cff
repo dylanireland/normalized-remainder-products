@@ -7,6 +7,7 @@ authors:
     given-names: Dylan
 version: 1.0.0
 date-released: 2027-01-01
+url: "https://hexagonmath.org/2701.00406"
 repository-code: "https://github.com/dylanireland/normalized-remainder-products"
 license: MIT
 abstract: >-
